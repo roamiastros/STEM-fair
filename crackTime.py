@@ -1,7 +1,7 @@
 import subprocess
 
-speed=0
-rule_toggle=False #TODO: make this acualy do something
+speed=1000
+rule_toggle=False
 
 with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
@@ -36,7 +36,7 @@ def estimate_time(password):
         if character in "0123456789":
             N = N + 10
     #Let's find out if this password contains punctuation signs
-        if character in "!""#$%&'()*+,-./:;<=>?@[\]^_`{|}~":
+        if character in r"!""#$%&'()*+,-./:;<=>?@[\\]^_`{|}~":
             N = N + 32
         if character in " ":
             N+=1
