@@ -5,7 +5,7 @@ rule_toggle=False
 
 with open("rockyou.txt") as file: #Elliot: Why are we doing this? should I put rockyou.txt in the project folder?
     lines=sum(1 for _ in file)
-with open("rule.rule") as rules: #Elliot: I'm asuming rule.rule is an example name
+with open("best66.rule") as rules: #Elliot: I'm asuming rule.rule is an example name
     rules=sum(1 for _ in rules)
 
 password_input = input("Enter Password: ")
