@@ -1,28 +1,38 @@
 import subprocess
 
 speed=1000
-rule_toggle=False #TODO: make this acualy do something
+rule_toggle=True
 
 with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
 with open("rules/best66.rule") as rules: # best66 is a mangling rule
     rules=sum(1 for _ in rules)
 
-password_input = input("Enter Password: ")
 def check_password_lists(password):
     password_check = subprocess.run(f"./check_password {password}")
 
     if int(password_check ==  0):
         print(f"At the speed of {speed} hashes per second, your password would take {lines/speed} seconds to crack, which is {(lines/speed)/60} minutes and {((lines/speed)/60)/60} hours")
     elif int(password_check == 1):
-        with open("temp2.txt", "w") as temp2:
-            temp2.write(password)
-
-        command=subprocess.run("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r rules/best64.rule")
-        if command.returncode == 0:
-            print(f"At the speed of {speed} hashes per second, your password would take {lines*rules/speed} seconds to crack using a rules-based attack, which is {(lines*rules/speed)/60} minutes and {((lines*rules/speed)/60)/60}")
-        else:
-            print("Your password would not be found in a dictionary or rules-based attack using our wordlist")
+        if rule_toggle:
+            print("Your password would not be found in a dictionary based attack")
+            while True:
+                use_rules = input("Would you like to atempt a rule based attack?(y or n):")
+                if use_rules == "y" or "Y":
+                    with open("temp2.txt", "w") as temp2:
+                        temp2.write(password)
+                    
+                    command=subprocess.run("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r rules/best64.rule")
+                    if command.returncode == 0:
+                        print(f"At the speed of {speed} hashes per second, your password would take {lines*rules/speed} seconds to crack using a rules-based attack, which is {(lines*rules/speed)/60} minutes and {((lines*rules/speed)/60)/60}")
+                        break
+                    else:
+                        print("Your password would not be found in a dictionary or rules-based attack using our wordlist")
+                        break
+                elif use_rules == "n" or "N":
+                    break
+                else:
+                    print("ERORR: Unrecognised input")
     elif int(password_check == 2):
         print("error in the file, recheck check_password.cpp for the right file path") 
 
@@ -67,3 +77,11 @@ def format_time(seconds): #RETURNS STRING WATCH OUT
         return str(int(months)) + " months"
     years = days / 365
     return str(int(years)) + " years"
+
+# ------ Actualy use the fuctions -------
+
+password_input = input("Enter Password: ")
+
+print(f"Using brute force methods your password would take {format_time(estimate_time(password_input))} to compleat")
+
+check_password_lists(password_input)
