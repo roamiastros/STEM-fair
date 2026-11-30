@@ -17,6 +17,7 @@ def check_password_lists(password):
     elif int(password_check == 1):
         with open("temp2.txt", "w") as temp2:
             temp2.write(password)
+
         command=subprocess.run("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r rules/best64.rule")
         if command.returncode == 0:
             print(f"At the speed of {speed} hashes per second, your password would take {lines*rules/speed} seconds to crack using a rules-based attack, which is {(lines*rules/speed)/60} minutes and {((lines*rules/speed)/60)/60}")
