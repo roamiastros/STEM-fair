@@ -3,9 +3,9 @@ import subprocess
 speed=1000
 rule_toggle=False
 
-with open("rockyou.txt") as file:
+with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
-with open("rules/best66.rule") as rules:
+with open("rules/best66.rule") as rules: # best66 is a mangling rule
     rules=sum(1 for _ in rules)
 
 password_input = input("Enter Password: ")
@@ -16,7 +16,7 @@ def check_password_lists(password):
         print(f"At the speed of {speed} hashes per second, your password would take {lines/speed} seconds to crack, which is {(lines/speed)/60} minutes and {((lines/speed)/60)/60} hours")
     elif int(password_check == 1):
         subprocess.run(f"echo {password} > temp2.txt", shell=True)
-        command=subprocess.run("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r /Users/ellioteror/hashcat-rules/best64.rule")
+        command=subprocess.run("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r rules/best64.rule")
         if command.returncode == 0:
             print(f"At the speed of {speed} hashes per second, your password would take {lines*rules/speed} seconds to crack using a rules-based attack, which is {(lines*rules/speed)/60} minutes and {((lines*rules/speed)/60)/60}")
         else:
