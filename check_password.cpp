@@ -18,7 +18,7 @@ int password_check(const std::string& filename, std::string_view password) {
         std::streamsize bytes_read = file.gcount(); //Read how big the file is
 
         for (std::streamsize i = 0; i < bytes_read; ++i) {
-            char c = buffer[i]; //add thing to buffer.
+            char c = buffer[i]; //add thiGITng to buffer.
 
             if (c == '\n' || c == '\r') { //newlines
                 if (!current_line.empty()) { 

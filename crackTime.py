@@ -10,13 +10,13 @@ with open("rule.rule") as rules:
 
 password_input = input("Enter Password: ")
 def check_password_lists(password):
-    password_check = subprocess.Popen(f"/home/sami/Desktop/C++/STEM fair/check_password {password}")
+    password_check = subprocess.run(f"/home/sami/Desktop/C++/STEM fair/check_password {password}")
 
     if int(password_check ==  0):
         print(f"At the speed of {speed} hashes per second, your password would take {lines/speed} seconds to crack, which is {(lines/speed)/60} minutes and {((lines/speed)/60)/60} hours")
     elif int(password_check == 1):
         subprocess.run(f"echo {password} > temp2.txt", shell=True)
-        command=subprocess.Popen("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r /Users/ellioteror/hashcat-rules/best64.rule")
+        command=subprocess.run("hashcat -m 99999 -a 0 temp2.txt rockyou.txt -r /Users/ellioteror/hashcat-rules/best64.rule")
         if command.returncode == 0:
             print(f"At the speed of {speed} hashes per second, your password would take {lines*rules/speed} seconds to crack using a rules-based attack, which is {(lines*rules/speed)/60} minutes and {((lines*rules/speed)/60)/60}")
         else:
@@ -29,23 +29,18 @@ def estimate_time(password):
     for character in password:
         if character in "abcdefghijklmnopqrstuvwxyz":
             N = N + 26
-            break
     #Let's find out if this password contains uppercase characters
-    for character in password:
         if character in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
             N = N + 26
-            break
     #Let's find out if this password contains number digits
-    for character in password:
         if character in "0123456789":
             N = N + 10
-            break
     #Let's find out if this password contains punctuation signs
-    for character in password:
         if character in "!""#$%&'()*+,-./:;<=>?@[\]^_`{|}~":
             N = N + 32
-            break
-
+        if character in " ":
+            N+=1
+    
     L=len(password)
     combinations=N**L
     seconds = combinations/speed
