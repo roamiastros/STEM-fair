@@ -1,7 +1,7 @@
 import subprocess
 
 speed=1000
-rule_toggle=False
+rule_toggle=False #TODO: make this acualy do something
 
 with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
