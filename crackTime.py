@@ -10,7 +10,7 @@ with open("rules/best66.rule") as rules: #Elliot: I'm asuming rule.rule is an ex
 
 password_input = input("Enter Password: ")
 def check_password_lists(password):
-    password_check = subprocess.run(f"check_password {password}")
+    password_check = subprocess.run(f"./check_password {password}")
 
     if int(password_check ==  0):
         print(f"At the speed of {speed} hashes per second, your password would take {lines/speed} seconds to crack, which is {(lines/speed)/60} minutes and {((lines/speed)/60)/60} hours")
