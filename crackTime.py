@@ -1,11 +1,11 @@
 import subprocess
 
 speed=0
-rule_toggle=False
+rule_toggle=False 
 
-with open("rockyou.txt") as file: #Elliot: Why are we doing this? should I put rockyou.txt in the project folder?
+with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
-with open("rules/best66.rule") as rules: #Elliot: I'm asuming rule.rule is an example name
+with open("rules/best66.rule") as rules: # best66 is a mangling rule
     rules=sum(1 for _ in rules)
 
 password_input = input("Enter Password: ")
