@@ -9,3 +9,4 @@ class CounterApp(App):
         yield Button("Reset", id="reset")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
+        pass
