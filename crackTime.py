@@ -1,7 +1,9 @@
 import subprocess
+import os
 
 speed=1000
 rule_toggle=True
+cwd=os.getcwd()
 
 with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
@@ -9,7 +11,7 @@ with open("rules/best66.rule") as rules: # best66 is a mangling rule
     rules=sum(1 for _ in rules)
 
 def check_password_lists(password):
-    password_check = subprocess.run(f"./check_password {password}")
+    password_check = subprocess.run(f"{cwd}/check_password {password}")
 
     if int(password_check ==  0):
         print(f"At the speed of {speed} hashes per second, your password would take {lines/speed} seconds to crack, which is {(lines/speed)/60} minutes and {((lines/speed)/60)/60} hours")
@@ -80,6 +82,7 @@ def format_time(seconds): #RETURNS STRING WATCH OUT
 
 # ------ Actualy use the fuctions -------
 
+print(cwd)
 password_input = input("Enter Password: ")
 
 print(f"Using brute force methods your password would take {format_time(estimate_time(password_input))} to compleat")
