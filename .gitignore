@@ -1,5 +1,6 @@
 .vscode/
 .idea/
+.venv_elliot
 main
 main.dSYM/
 check_password
