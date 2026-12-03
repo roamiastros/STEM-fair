@@ -2,8 +2,9 @@ import subprocess
 import os
 
 speed=1000
-foce_rules=False
+force_rules=False
 cwd=os.getcwd()
+rules_toggle=True
 
 with open("rockyou.txt") as file: # rockyou.txt is in gitignore becaus its to bit to push to cloud
     lines=sum(1 for _ in file)
