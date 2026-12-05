@@ -28,7 +28,7 @@ def check_password_lists_bulk(passwords, wordlist, check_speed):
 
                     temp.seek(0)
                     
-                    if any(line.rstrip("\r\n") == password for line in temp):   #1 means fonud in dictionary, 2 means found in rules, 3 means not found
+                    if any(line.rstrip("\r\n") == password for line in temp):   #1 means fonud in dictionary, 2 means found in rules, 3 means not found followed by seconds to crak
                         output.write(f"{password} 2\n")
                     else:
                         output.write(f"{password} 3 {crackTime.estimate_time(password)}\n")
