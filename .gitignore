@@ -9,3 +9,5 @@ check_password.dSYM/
 #Elliot: Becaus of the way Sami wrote the python file I have decided to put rockyou.txt in the project folder
 rockyou.txt
 a.out
+output.txt
+test.txt
